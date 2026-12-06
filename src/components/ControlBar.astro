@@ -1,0 +1,38 @@
+---
+import { profile } from '../data/profile';
+---
+
+<header class="control-bar" aria-label="Display controls">
+  <div class="status-pill mono">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>{profile.status}</span>
+  </div>
+
+  <div class="controls-group">
+    <div class="segmented" role="group" aria-label="Theme options">
+      {
+        profile.themes.map((theme) => (
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-option={theme.id}
+            title={theme.description}
+            aria-pressed="false"
+          >
+            <span class="swatch" style={`background:${theme.swatch}`} aria-hidden="true" />
+            <span>{theme.label}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="segmented" role="group" aria-label="View mode">
+      <button type="button" class="view-btn" data-view-option="human" aria-pressed="true">
+        Human
+      </button>
+      <button type="button" class="view-btn" data-view-option="agent" aria-pressed="false">
+        Agent
+      </button>
+    </div>
+  </div>
+</header>
